@@ -104,14 +104,17 @@ in
     };
     users.users.root.hashedPassword = "!";
 
-    # List packages installed in system profile. To search, run:
-    # $ nix search wget
-    environment.systemPackages = with pkgs; [
-      git
-      btop
-      zoxide
-      wl-clipboard
-    ];
+    environment = {
+      sessionVariables = with pkgs; {
+        EDITOR = "${neovim}/bin/nvim";
+      };
+      systemPackages = with pkgs; [
+        git
+        btop
+        zoxide
+        wl-clipboard
+      ];
+    };
 
     fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ];
 

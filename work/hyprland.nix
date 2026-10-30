@@ -11,7 +11,11 @@
     M.alacritty = "${alacritty}/bin/alacritty"
     M.zellij = "${zellij}/bin/zellij"
     M.loginctl = "${pkgs.systemd}/bin/loginctl"
-    M.neomutt = "${pkgs.neomutt}/bin/neomutt"
+    M.neomutt = "${pkgs.writeShellScript "neomutt" ''
+      # launched without a shell, so nushell's GPG_TTY setup never runs
+      export GPG_TTY="$(${coreutils}/bin/tty)"
+      exec ${neomutt}/bin/neomutt "$@"
+    ''}"
 
     return M
   '';
