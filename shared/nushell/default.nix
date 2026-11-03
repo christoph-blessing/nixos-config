@@ -4,6 +4,7 @@
     enable = true;
     configFile.source = ./config.nu;
     envFile.source = ./env.nu;
+    loadSessionVariables = false;
 
     # mkAfter so this lands after programs.carapace's `source …` line, which is
     # itself injected into programs.nushell.extraConfig at default priority.
