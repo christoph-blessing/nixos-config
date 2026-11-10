@@ -777,6 +777,17 @@
     grimblast
     xprop
     imv
+    (writers.writeNuBin "record" {
+      makeWrapperArgs = [
+        "--prefix"
+        "PATH"
+        ":"
+        (lib.makeBinPath [
+          wf-recorder
+          slurp
+        ])
+      ];
+    } ./scripts/record.nu)
   ];
 
   programs.direnv = {
@@ -792,6 +803,8 @@
       effortLevel = "high";
     };
   };
+
+  programs.mpv.enable = true;
 
   # This value determines the Home Manager release that your
   # configuration is compatible with. This helps avoid breakage
