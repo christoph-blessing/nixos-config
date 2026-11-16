@@ -801,6 +801,9 @@
     settings = {
       model = "opus";
       effortLevel = "high";
+      enabledPlugins = {
+        "rust-analyzer-lsp@claude-plugins-official" = true;
+      };
     };
   };
 
