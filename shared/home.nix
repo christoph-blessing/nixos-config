@@ -807,6 +807,19 @@
     };
   };
 
+  home.file."${config.programs.claude-code.configDir}/keybindings.json".text = builtins.toJSON {
+    "$schema" = "https://www.schemastore.org/claude-code-keybindings.json";
+    "$docs" = "https://code.claude.com/docs/en/keybindings";
+    bindings = [
+      {
+        context = "Chat";
+        bindings = {
+          "ctrl+q" = "chat:externalEditor";
+        };
+      }
+    ];
+  };
+
   programs.mpv.enable = true;
 
   # This value determines the Home Manager release that your
