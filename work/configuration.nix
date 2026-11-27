@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -25,13 +25,41 @@
 
   sops.secrets = {
     "network/network-manager.env" = { };
-    "network/eduroam-ca-cert.pem" = { };
   };
 
   networking.networkmanager = {
     enable = true;
     ensureProfiles.environmentFiles = [ "/run/secrets/network/network-manager.env" ];
     ensureProfiles.profiles = {
+      eduroam = {
+        connection = {
+          id = "eduroam";
+          type = "wifi";
+        };
+        wifi = {
+          ssid = "eduroam";
+        };
+        wifi-security = {
+          group = "ccmp";
+          key-mgmt = "wpa-eap";
+          pairwise = "ccmp";
+          proto = "rsn";
+        };
+        "802-1x" = {
+          anonymous-identity = "wifi@gwdg.de";
+          ca-cert = "${./eduroam-ca.pem}";
+          domain-match = "eduroam.gwdg.de";
+          eap = "peap";
+          identity = "$EDUROAM_IDENTITY";
+          password = "$EDUROAM_PASSWORD";
+          phase2-auth = "mschapv2";
+        };
+        ipv4.method = "auto";
+        ipv6 = {
+          addr-gen-mode = "default";
+          method = "auto";
+        };
+      };
       home = {
         connection = {
           id = "home";
