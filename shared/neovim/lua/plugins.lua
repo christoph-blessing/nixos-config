@@ -412,6 +412,7 @@ return {
 				json = { "jq" },
 				scheme = { "guix_style" },
 				kotlin = { "ktlint", lsp_format = "never" },
+				nu = { "nufmt" },
 			},
 		},
 	},
